@@ -1,0 +1,10 @@
+appId: com.textic.app
+productName: Textic
+files:
+  - src/**/*
+  - package.json
+linux:
+  target:
+    - deb
+  category: Utility
+artifactName: "${productName}-${version}-${os}-${arch}.${ext}"

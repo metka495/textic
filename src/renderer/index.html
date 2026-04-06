@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="header">
+        <h1>Textic</h1>
+        <button id="open-settings" class="ghost">设置</button>
+      </header>
+
+      <main class="main-shell">
+        <section id="rewriter-page" class="page active page-card rewriter-page">
+          <label class="label">原文</label>
+          <textarea id="source-text" placeholder="把你要发的内容贴到这里..."></textarea>
+          <div id="source-count" class="count">字数：0（非空白：0）</div>
+
+          <div class="row controls-row">
+            <div>
+              <label class="label">风格（最多3个）</label>
+              <div class="checks">
+                <label><input type="checkbox" value="technical" checked /> 技术回帖</label>
+                <label><input type="checkbox" value="concise" checked /> 简洁</label>
+                <label><input type="checkbox" value="polite" checked /> 礼貌</label>
+              </div>
+            </div>
+            <div>
+              <label class="label">保持原意</label>
+              <select id="preserve-level">
+                <option value="high">高</option>
+                <option value="medium" selected>中</option>
+                <option value="low">低</option>
+              </select>
+              <label class="label">场景快速切换</label>
+              <select id="scene-quick-switch"></select>
+            </div>
+          </div>
+
+          <label class="label">追加上下文（本次生效）</label>
+          <textarea id="append-context" class="mini-textarea" placeholder="例如：对方是新同事，语气更耐心；请控制在120字内"></textarea>
+
+          <div class="actions action-row">
+            <button id="rewrite-btn" class="primary">生成候选</button>
+            <button id="copy-best" class="ghost" disabled>复制最佳</button>
+            <button id="retry-last" class="ghost" disabled>重试</button>
+            <button id="toggle-diff" class="ghost">Diff: 关</button>
+            <button id="use-clipboard" class="ghost">导入剪贴板</button>
+            <button id="clear-source" class="ghost">清空原文</button>
+          </div>
+          <div class="shortcut-hint">快捷键：Ctrl/Cmd+Enter 生成，Ctrl/Cmd+Shift+C 复制最佳，Esc 关闭 Diff</div>
+
+          <div id="status" class="status"></div>
+
+          <section class="result-section">
+            <label class="label">候选结果</label>
+            <div id="candidates" class="candidates"></div>
+          </section>
+
+          <section class="history-section">
+            <div class="history-head">
+              <label class="label">历史记录</label>
+              <button id="clear-history" class="ghost small">清空历史</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </section>
+
+        <section id="settings-page" class="page page-card settings-page">
+          <h2>设置</h2>
+
+          <label class="label">GLM API Key</label>
+          <input id="api-key" type="password" placeholder="填写你的 bigmodel.cn API Key" />
+
+          <label class="label">GLM 模型名（手动覆盖）</label>
+          <input id="model" placeholder="例如 glm-4-flash" />
+
+          <label class="label">全局快捷键</label>
+          <input id="shortcut" />
+
+          <label class="label">速度模式</label>
+          <select id="speed-mode">
+            <option value="fast">快速</option>
+            <option value="balanced">均衡</option>
+            <option value="quality">质量优先</option>
+          </select>
+
+          <label class="label">场景预设</label>
+          <input id="preset-name" placeholder="例如：论坛回帖 / 周报同步 / 客诉回复" />
+          <label class="label">预设提示词</label>
+          <textarea id="preset-prompt" class="mini-textarea" placeholder="例如：写成技术论坛里的自然回复，保留判断，少一点公告腔和模板腔。"></textarea>
+          <div class="actions">
+            <button id="add-scene-preset" class="ghost" type="button">添加场景预设</button>
+          </div>
+          <div id="scene-preset-list" class="preset-list"></div>
+
+          <label class="label">唤醒导入策略</label>
+          <select id="focus-import-mode">
+            <option value="fill-empty">仅空时填充</option>
+            <option value="overwrite">覆盖原文</option>
+            <option value="append">追加到末尾</option>
+          </select>
+
+          <label class="label">失败重试次数</label>
+          <input id="retry-count" type="number" min="0" max="3" />
+
+          <label class="toggle">
+            <input type="checkbox" id="clipboard-enabled" />
+            启用剪贴板监听
+          </label>
+
+          <label class="toggle">
+            <input type="checkbox" id="save-history" />
+            保存历史
+          </label>
+
+          <label class="label">历史上限（条）</label>
+          <input id="history-limit" type="number" min="20" max="1000" />
+
+          <label class="toggle">
+            <input type="checkbox" id="term-protection-enabled" />
+            启用术语保护词典
+          </label>
+
+          <label class="label">术语词典（每行一个）</label>
+          <textarea id="term-dictionary" class="mini-textarea" placeholder="例如\nTextic\nGLM\nAPI Key"></textarea>
+
+          <label class="toggle">
+            <input type="checkbox" id="output-safety-enabled" />
+            启用输出安全检查
+          </label>
+
+          <label class="toggle">
+            <input type="checkbox" id="anti-ai-tone-strong-enabled" />
+            强去 AI 味
+          </label>
+
+          <div class="actions">
+            <button id="save-settings" class="primary">保存设置</button>
+            <button id="back-home" class="ghost">返回</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

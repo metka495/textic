@@ -1,0 +1,52 @@
+{
+  "name": "textic",
+  "version": "0.1.0",
+  "description": "Local-first Electron desktop app for rewriting Chinese text with reusable scene presets",
+  "homepage": "https://github.com/metka495/textic",
+  "author": {
+    "name": "metka495"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metka495/textic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/metka495/textic/issues"
+  },
+  "keywords": [
+    "electron",
+    "desktop-app",
+    "chinese",
+    "rewriting",
+    "glm",
+    "ai-writing",
+    "textic"
+  ],
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack:linux": "electron-builder --linux deb"
+  },
+  "build": {
+    "appId": "com.textic.app",
+    "productName": "Textic",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "metka495",
+      "icon": "src/assets/icons"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}
